@@ -10,7 +10,7 @@ Para evitar isso, a baixa do estoque vai ser feita de forma atômica direto no b
 
 ## Stack
 
-- Java 21 e Spring Boot 3.5
+- Java 25 e Spring Boot 3.5
 - PostgreSQL 17, rodando com Docker Compose
 - Flyway para as migrations
 - Swagger para documentar a API
