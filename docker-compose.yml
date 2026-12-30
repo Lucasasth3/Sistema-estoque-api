@@ -1,0 +1,20 @@
+services:
+  banco:
+    image: postgres:17-alpine
+    container_name: estoque-banco
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-estoque}
+      POSTGRES_USER: ${POSTGRES_USER:-estoque}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque-esta-senha}
+    ports:
+      - "5432:5432"
+    volumes:
+      - estoque-dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-estoque} -d ${POSTGRES_DB:-estoque}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  estoque-dados:
