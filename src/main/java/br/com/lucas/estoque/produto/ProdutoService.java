@@ -27,6 +27,17 @@ public class ProdutoService {
         return produtos.findAll();
     }
 
+    public Produto atualizar(Long id, String nome, BigDecimal preco) {
+        Produto produto = buscar(id);
+        produto.atualizarDados(nome, preco);
+        return produtos.save(produto);
+    }
+
+    public void excluir(Long id) {
+        Produto produto = buscar(id);
+        produtos.delete(produto);
+    }
+
     public Produto buscar(Long id) {
         Optional<Produto> produto = produtos.findById(id);
         if (produto.isEmpty()) {

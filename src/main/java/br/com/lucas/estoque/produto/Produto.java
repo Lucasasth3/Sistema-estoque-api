@@ -46,6 +46,19 @@ public class Produto {
         this.estoque = estoque;
     }
 
+    // Atualiza nome e preço mantendo as mesmas regras do construtor.
+    // O estoque não muda por aqui: ele só muda com pedido ou reposição.
+    public void atualizarDados(String nome, BigDecimal preco) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("nome é obrigatório");
+        }
+        if (preco == null || preco.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("preço deve ser maior que zero");
+        }
+        this.nome = nome;
+        this.preco = preco;
+    }
+
     public Long getId() {
         return id;
     }

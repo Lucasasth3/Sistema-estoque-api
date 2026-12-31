@@ -2,9 +2,11 @@ package br.com.lucas.estoque.produto;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -28,7 +30,8 @@ public class ProdutoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ProdutoResponse criar(@Valid @RequestBody CriarProdutoRequest requisicao) {
-        Produto produto = service.criar(requisicao.nome(), requisicao.preco(), requisicao.estoque());
+        Produto produto = service.criar(
+                requisicao.nome(), requisicao.preco(), requisicao.estoque());
         return ProdutoResponse.de(produto);
     }
 
@@ -39,6 +42,19 @@ public class ProdutoController {
             resposta.add(ProdutoResponse.de(produto));
         }
         return resposta;
+    }
+
+    @PutMapping("/{id}")
+    public ProdutoResponse atualizar(@PathVariable Long id,
+                                     @Valid @RequestBody AtualizarProdutoRequest requisicao) {
+        Produto produto = service.atualizar(id, requisicao.nome(), requisicao.preco());
+        return ProdutoResponse.de(produto);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void excluir(@PathVariable Long id) {
+        service.excluir(id);
     }
 
     @GetMapping("/{id}")
