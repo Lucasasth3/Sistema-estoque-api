@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 
 // Dados que chegam no PUT /produtos/{id}.
 // Só nome e preço: o estoque muda por pedido ou reposição, não por edição.
-public record AtualizarProdutoRequest(
+public record AtualizarProdutoRequisicao(
 
         @NotBlank(message = "nome é obrigatório")
         @Size(max = 120, message = "nome deve ter no máximo 120 caracteres")

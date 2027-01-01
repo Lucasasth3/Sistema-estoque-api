@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 // Dados que chegam no POST /produtos.
 // As anotações conferem os valores antes de o controller ser chamado:
 // se algo estiver errado, a API responde 400 sem nem chegar no service.
-public record CriarProdutoRequest(
+public record CriarProdutoRequisicao(
 
         @NotBlank(message = "nome é obrigatório")
         @Size(max = 120, message = "nome deve ter no máximo 120 caracteres")

@@ -29,26 +29,26 @@ public class ProdutoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProdutoResponse criar(@Valid @RequestBody CriarProdutoRequest requisicao) {
+    public ProdutoResposta criar(@Valid @RequestBody CriarProdutoRequisicao requisicao) {
         Produto produto = service.criar(
                 requisicao.nome(), requisicao.preco(), requisicao.estoque());
-        return ProdutoResponse.de(produto);
+        return ProdutoResposta.de(produto);
     }
 
     @GetMapping
-    public List<ProdutoResponse> listar() {
-        List<ProdutoResponse> resposta = new ArrayList<>();
+    public List<ProdutoResposta> listar() {
+        List<ProdutoResposta> resposta = new ArrayList<>();
         for (Produto produto : service.listar()) {
-            resposta.add(ProdutoResponse.de(produto));
+            resposta.add(ProdutoResposta.de(produto));
         }
         return resposta;
     }
 
     @PutMapping("/{id}")
-    public ProdutoResponse atualizar(@PathVariable Long id,
-                                     @Valid @RequestBody AtualizarProdutoRequest requisicao) {
+    public ProdutoResposta atualizar(@PathVariable Long id,
+                                     @Valid @RequestBody AtualizarProdutoRequisicao requisicao) {
         Produto produto = service.atualizar(id, requisicao.nome(), requisicao.preco());
-        return ProdutoResponse.de(produto);
+        return ProdutoResposta.de(produto);
     }
 
     @DeleteMapping("/{id}")
@@ -58,8 +58,8 @@ public class ProdutoController {
     }
 
     @GetMapping("/{id}")
-    public ProdutoResponse buscar(@PathVariable Long id) {
+    public ProdutoResposta buscar(@PathVariable Long id) {
         Produto produto = service.buscar(id);
-        return ProdutoResponse.de(produto);
+        return ProdutoResposta.de(produto);
     }
 }
